@@ -39,7 +39,7 @@ protected:
   void SetExpanded(LPITEMIDLIST lpItemIDList);
   void SetExpanded(const wchar_t* pszFolder);
 
-  friend static int CALLBACK BrowseDirectoryCallback(HWND hWnd, UINT uMsg, LPARAM lParam, LPARAM lpData);
+  static int CALLBACK BrowseDirectoryCallback(HWND hWnd, UINT uMsg, LPARAM lParam, LPARAM lpData);
 
 protected:
   UINT m_ulFlags;

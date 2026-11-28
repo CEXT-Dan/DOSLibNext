@@ -28,11 +28,11 @@ void CDosDwgPreviewCtrl::OnPaint()
   ScreenToClient(rc);
   rc.DeflateRect(cx / 2, cy / 2);
   CClientDC dc(this);
-  dc.FillRect(rc, &CBrush(GetSysColor(COLOR_BTNFACE)));
+  CBrush brush(GetSysColor(COLOR_BTNFACE));
+  dc.FillRect(rc, &brush);
   CStatic::OnPaint();
   acdbDisplayPreviewFromDwg(m_strFilename, m_hWnd, (const Adesk::UInt32*)&m_nColor);
 }
-
 
 CDosDwgPreviewDialog::CDosDwgPreviewDialog(CWnd* pParent)
   : CAcUiDialog(CDosDwgPreviewDialog::IDD, pParent)

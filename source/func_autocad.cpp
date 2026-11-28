@@ -13,12 +13,9 @@
 #include "DOSLibApp.h"
 #include "DosLayerListDialog.h"
 #include "DosStringArray.h"
+#include "acdbimageutils.h"
 
-#if _ARX_VER > 20 || _BRX_VER > 18
 extern int acdbSetDbmod(class AcDbDatabase* pDb, int newVal);
-#else
-extern long acdbSetDbmod(class AcDbDatabase* pDb, long newVal);
-#endif
 
 using namespace Gdiplus;
 
@@ -819,11 +816,7 @@ int CDOSLibApp::ads_dos_xreflist()
   bool bReadOnly = false;
   AcDbDatabase db(Adesk::kFalse);
 
-#if defined(ARX21) || defined(ARX22) || defined(ARX23) || defined(ARX24) || defined(ARX25) || defined(ARX26)
-  Acad::ErrorStatus es = db.readDwgFile(strPath, AcDbDatabase::kForReadAndReadShare, false);
-#else
-  Acad::ErrorStatus es = db.readDwgFile(strPath, _SH_DENYWR, false);
-#endif
+  Acad::ErrorStatus es = db.readDwgFile(strPath, AcDbDatabase::kTryForReadShare, false);
 
   if (es != Acad::eOk)
   {
@@ -841,12 +834,7 @@ int CDOSLibApp::ads_dos_xreflist()
         return RSRSLT;
       }
 
-#if defined(ARX21) || defined(ARX22) || defined(ARX23) || defined(ARX24) || defined(ARX25) || defined(ARX26)
-      es = db.readDwgFile(tchTempName, AcDbDatabase::kForReadAndReadShare, false);
-#else
-      es = db.readDwgFile(tchTempName, _SH_DENYWR, false);
-#endif
-
+      es = db.readDwgFile(tchTempName, AcDbDatabase::kTryForReadShare, false);
       if (es != Acad::eOk)
       {
         DeleteFile(tchTempName);
@@ -1762,11 +1750,7 @@ int CDOSLibApp::ads_dos_hatcharea()
   for (i = 0; i < loop_count; i++)
   {
     double area = 0.0;
-#if defined(ARX21) || defined(ARX22) || defined(ARX23) || defined(ARX24) || defined(ARX25) || defined(ARX26) || defined(ZRX20) || defined(ZRX21) || defined(ZRX25)
     Adesk::Int32 loopType = 0;
-#else
-    long loopType = 0;
-#endif
 
     if (pHatch->loopTypeAt(i) & AcDbHatch::kPolyline)
     {
@@ -1841,11 +1825,7 @@ ACHAR* g_result = 0; // global result
 int g_length = 0;    // global result length
 int g_cronly = 0;    // global cronly
 
-#if defined(ARX23) || defined(ARX24) || defined(ARX25) || defined(ARX26) || defined(ZRX21) || defined(ZRX25)
 static bool MessageFilter(MSG* pMsg)
-#else
-static BOOL MessageFilter(MSG* pMsg)
-#endif
 {
   if (pMsg && pMsg->message == WM_CHAR)
   {
@@ -2106,14 +2086,14 @@ int CDOSLibApp::ads_dos_summaryinfo()
     CString value;
     if (args.GetString(value))
     {
-      if (SetSummaryInfo(item, value.IsEmpty() ? (const wchar_t*)0 : value))
+      if (SetSummaryInfo(item, value.IsEmpty() ? nullptr : value))
         acedRetT();
       else
         acedRetNil();
     }
     else if (args.IsNil())
     {
-      if (SetSummaryInfo(item, (const wchar_t*)0))
+      if (SetSummaryInfo(item, nullptr))
         acedRetT();
       else
         acedRetNil();
@@ -2290,7 +2270,7 @@ int CDOSLibApp::ads_dos_custominfo()
     CString value;
     if (args.GetString(value))
     {
-      if (SetCustomSummaryInfo(key, value.IsEmpty() ? (const wchar_t*)0 : value))
+      if (SetCustomSummaryInfo(key, value.IsEmpty() ? nullptr : value))
         acedRetT();
       else
         acedRetNil();

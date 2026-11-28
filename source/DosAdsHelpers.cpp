@@ -665,11 +665,7 @@ bool CAdsArgs::GetEntityList(AcDbObjectIdArray& arr)
   arr.removeAll();
   if (m_rb && m_rb->restype == RTPICKS)
   {
-#if _ARX_VER > 20 || _ZRX_VER > 20
     Adesk::Int32 sslen = 0;
-#else
-    long sslen = 0;
-#endif
     if (RTNORM == acedSSLength(m_rb->resval.rlname, &sslen))
     {
       arr.setPhysicalLength(sslen);
@@ -699,8 +695,9 @@ bool CAdsArgs::GetVariant(COleVariant& va)
       COleSafeArray sa;
       if (GetSafeArray(sa))
       {
-        va.Attach(sa.Detach());
-        rc = true;
+          VARIANT var = sa.Detach();
+          va.Attach(var);
+          rc = true;
       }
       else
       {
@@ -1304,11 +1301,7 @@ const wchar_t* DOS_PlatformName()
 
 int DOS_FindFile(const wchar_t* fname, wchar_t* result, size_t nBufLen)
 {
-#if _ARX_VER > 19 || _BRX_VER > 16 || _ZRX_VER > 21
   return acedFindFile(fname, result, nBufLen);
-#else
-  return acedFindFile(fname, result);
-#endif
 }
 
 void DOS_PrintError(const wchar_t* string)

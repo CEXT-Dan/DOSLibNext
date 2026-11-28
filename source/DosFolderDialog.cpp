@@ -12,13 +12,6 @@
 #include "StdAfx.h"
 #include "DosFolderDialog.h"
 
-static int CALLBACK BrowseDirectoryCallback(HWND hWnd, UINT uMsg, LPARAM lParam, LPARAM lpData)
-{
-  CDosFolderDialog* pFd = (CDosFolderDialog*)lpData;
-  pFd->CallbackFunction(hWnd, uMsg, lParam);
-  return 0;
-}
-
 CDosFolderDialog::CDosFolderDialog(HWND hWnd)
 {
   m_hWnd = hWnd;
@@ -179,4 +172,11 @@ void CDosFolderDialog::SetExpanded(LPITEMIDLIST lpItemIDList)
 void CDosFolderDialog::SetExpanded(const wchar_t* pszFolder)
 {
   ::SendMessage(m_hWnd, BFFM_SETEXPANDED, TRUE, (LPARAM)pszFolder);
+}
+
+int CALLBACK CDosFolderDialog::BrowseDirectoryCallback(HWND hWnd, UINT uMsg, LPARAM lParam, LPARAM lpData)
+{
+    CDosFolderDialog* pFd = (CDosFolderDialog*)lpData;
+    pFd->CallbackFunction(hWnd, uMsg, lParam);
+    return 0;
 }

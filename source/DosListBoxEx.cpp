@@ -885,7 +885,7 @@ void CDosListBoxExBuddy::CreateTooltips()
 
 void CDosListBoxExBuddy::SetTipText(UINT nID, LPTSTR szTipText)
 {
-  wchar_t* aTips[] =
+  const wchar_t* aTips[] =
   {
     L"New",
     L"Delete",

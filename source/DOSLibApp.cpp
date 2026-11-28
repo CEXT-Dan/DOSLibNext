@@ -37,6 +37,7 @@ AcRx::AppRetCode CDOSLibApp::On_kInitAppMsg(void* pkt)
 {
   AcRx::AppRetCode retCode = AcRxArxApp::On_kInitAppMsg(pkt);
 
+#ifdef __NEVER__
   // Demandloading
   if (false == IsDemandLoadRegistered())
     SetDemandLoadOnRequest();
@@ -54,7 +55,7 @@ AcRx::AppRetCode CDOSLibApp::On_kInitAppMsg(void* pkt)
     if (lResult == ERROR_SUCCESS && strValue.GetLength() > 0)
       m_strHelpPath = strValue;
   }
-
+#endif
   acutPrintf(L"\n%s %s\n%s\n", AppName(), AppVersion(), AppCopyright());
 
   return retCode;
@@ -85,18 +86,12 @@ void CDOSLibApp::RegisterServerComponents()
 
 const wchar_t* CDOSLibApp::AppName() const
 {
-  return L"DOSLib";
+  return L"DOSLibNext";
 }
 
 const wchar_t* CDOSLibApp::AppDescription() const
 {
-#if defined(_BRX)
-  return L"LISP Library for BricsCAD";
-#elif defined(_ZRX)
-  return L"LISP Library for ZWCAD";
-#else
-  return L"LISP Library for AutoCAD";
-#endif
+  return L"LISP Library for CAD";
 }
 
 const wchar_t* CDOSLibApp::AppVersion() const
@@ -132,7 +127,7 @@ const wchar_t* CDOSLibApp::AppInternet() const
 CString CDOSLibApp::AppRegKey()
 {
   CString str;
-  str.Format(L"SOFTWARE\\McNeel\\%s\\%d.%d", AppName(), MajorVersion(), MinorVersion());
+  str.Format(L"SOFTWARE\\DosLibNext\\%s\\%d.%d", AppName(), MajorVersion(), MinorVersion());
   return str;
 }
 

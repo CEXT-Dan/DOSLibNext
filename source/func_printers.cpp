@@ -147,7 +147,7 @@ int CDOSLibApp::ads_dos_spool()
   memset(&DocInfo, 0, sizeof(DocInfo));
   DocInfo.pDocName = strPath.GetBuffer(strPath.GetLength());
   DocInfo.pOutputFile = 0;
-  DocInfo.pDatatype = L"RAW";
+  DocInfo.pDatatype = const_cast<LPWSTR>(L"RAW");
 
   DWORD dwJob = StartDocPrinter(hPrinter, 1, (LPBYTE)&DocInfo);
   strPath.ReleaseBuffer();
