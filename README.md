@@ -1,6 +1,6 @@
 # DOSLibNext: LISP Library for CAD Applications
 
-<img width="128" height="128" src="resources/doslibnext.png">
+<img width="128" height="128" src="resources/doslibnex.png">
 
 **DOSLibNext** is an active, community-maintained continuation of [DOSLib](https://github.com/dalefugier/DOSLib), a library of LISP-callable functions that extend CAD-based LISP engines such as AutoCAD, BricsCAD Pro, and ZWCAD.
 
