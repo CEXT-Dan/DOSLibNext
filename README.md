@@ -1,22 +1,25 @@
 # DOSLibNext: LISP Library for CAD Applications
 
-<img width="128" height="128" src="https://github.com/dalefugier/DOSLib/raw/master/resources/doslib.png">
+<img width="128" height="128" src="resources/doslibnext.png">
 
-This repository contains the source code to DOSLib, a library of LISP-callable functions that provide functionality not available in CAD-based LISP engines, such as those included with AutoCAD, BricsCAD Pro and ZWCAD.
+**DOSLibNext** is an active, community-maintained continuation of [DOSLib](https://github.com/dalefugier/DOSLib), a library of LISP-callable functions that extend CAD-based LISP engines such as AutoCAD, BricsCAD Pro, and ZWCAD.
 
-> [!IMPORTANT]  
-> After 34 years, DOSLib is done - we are no longer maintaining this repository, and we will not be releasing new binaries to support new versions of AutoCAD and BricsCAD Pro.
+> [!NOTE]  
+> **Project Heritage & Credits**  
+> DOSLibNext is forked from the original [DOSLib](https://github.com/dalefugier/DOSLib) created by Dale Fugier and Robert McNeel & Associates, who maintained the project for 34 years (1992–2026). The goal of this repository is to maintain backward compatibility with existing `dos_*` functions for newer CAD releases while introducing new utilities and enhancements.
 
 ## Prerequisites
 
-The following tools are required to build DOSLib:
-TODO
+The following tools are required to build DOSLibNext:
+* TODO
 
-### More Information
+## Documentation & More Information
 
-[DOSLib home page](https://wiki.mcneel.com/doslib/home)
+* **Original Function Reference:** [DOSLib Online Help (Upstream Wiki)](https://github.com/dalefugier/DOSLib/wiki) — *Covers all baseline functions inherited from DOSLib.*
+* **Original Project Page:** [McNeel DOSLib Wiki](https://wiki.mcneel.com/doslib/home)
+* **New Features:** Documentation for functions added in DOSLibNext will be maintained in this repository's Wiki.
 
-[DOSLib online help](https://github.com/dalefugier/DOSLib/wiki)
+## License
 
-### License
-Code licensed under the [MIT License](https://github.com/dalefugier/DOSLib/blob/master/LICENSE).
+Code is licensed under the [MIT License](LICENSE).  
+*Original Copyright © 1992–2026, Robert McNeel & Associates. DOSLib is a trademark of Robert McNeel & Associates.*
