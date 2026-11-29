@@ -37,7 +37,6 @@ AcRx::AppRetCode CDOSLibApp::On_kInitAppMsg(void* pkt)
 {
   AcRx::AppRetCode retCode = AcRxArxApp::On_kInitAppMsg(pkt);
 
-#ifdef __NEVER__
   // Demandloading
   if (false == IsDemandLoadRegistered())
     SetDemandLoadOnRequest();
@@ -55,9 +54,7 @@ AcRx::AppRetCode CDOSLibApp::On_kInitAppMsg(void* pkt)
     if (lResult == ERROR_SUCCESS && strValue.GetLength() > 0)
       m_strHelpPath = strValue;
   }
-#endif
-  acutPrintf(L"\n%s %s\n%s\n", AppName(), AppVersion(), AppCopyright());
-
+  acutPrintf(L"\n%s %s: ", AppName(), AppVersion());
   return retCode;
 }
 
@@ -169,9 +166,9 @@ void CDOSLibApp::SetDemandLoadOnStartup() const
   appInfo.setAppDesc(AppDescription());
   appInfo.setLoadReason(AcadApp::LoadReasons(AcadApp::kOnAutoCADStartup | AcadApp::kOnCommandInvocation | AcadApp::kOnLoadRequest));
   appInfo.writeToRegistry();
-  appInfo.writeGroupNameToRegistry(L"RMA_DOSLIB");
-  appInfo.writeCommandNameToRegistry(L"_DOSLIB", L"DOSLIB");
-  appInfo.writeCommandNameToRegistry(L"_DOSLIBHELP", L"DOSLIBHELP");
+  appInfo.writeGroupNameToRegistry(L"RMA_DOSLIBNEXT");
+  appInfo.writeCommandNameToRegistry(L"_DOSLIBNEXT", L"DOSLIBNEXT");
+  appInfo.writeCommandNameToRegistry(L"_DOSLIBNEXTHELP", L"DOSLIBNEXTHELP");
 }
 
 void CDOSLibApp::SetDemandLoadOnRequest() const
