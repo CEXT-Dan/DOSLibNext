@@ -16,35 +16,35 @@
 class CDosHtmlDialog : public CAcUiDialog
 {
 public:
-  CDosHtmlDialog(CWnd* pParent);
-  void SetWebAddress(LPCTSTR lpAddress);
-  void ResizeWindow();
+    CDosHtmlDialog(CWnd* pParent);
+    void SetWebAddress(LPCTSTR lpAddress);
+    void ResizeWindow();
 
-  enum { IDD = IDD_DOSHTMLBOX };
-  CWebBrowser2 m_webBrowser;
+    enum { IDD = IDD_DOSHTMLBOX };
+    CWebBrowser2 m_webBrowser;
 
-  void SetTitle(LPCTSTR lp) { m_sTitle = lp; };
-  void SetAddress(LPCTSTR lp) { m_sAddress = lp; };
-  void SetInitSize(int dx, int dy) { m_dx = dx; m_dy = dy; m_bSize = TRUE; };
-
-protected:
-  virtual void DoDataExchange(CDataExchange* pDX);
+    void SetTitle(LPCTSTR lp) { m_sTitle = lp; };
+    void SetAddress(LPCTSTR lp) { m_sAddress = lp; };
+    void SetInitSize(int dx, int dy) { m_dx = dx; m_dy = dy; m_bSize = TRUE; };
 
 protected:
-  virtual BOOL OnInitDialog();
-  virtual void OnCancel();
-  afx_msg void OnSysCommand(UINT nID, LPARAM lParam);
-  afx_msg void OnSize(UINT nType, int cx, int cy);
-  afx_msg void OnTitleChangeExplorer(LPCTSTR Text);
-  afx_msg LRESULT OnNcHitTest(CPoint point);
-  DECLARE_EVENTSINK_MAP()
-  DECLARE_MESSAGE_MAP()
+    virtual void DoDataExchange(CDataExchange* pDX);
 
-  CString m_sTitle;
-  CString m_sAddress;
-  BOOL m_bSize;
-  int m_dx;
-  int m_dy;
+protected:
+    virtual BOOL OnInitDialog();
+    virtual void OnCancel();
+    afx_msg void OnSysCommand(UINT nID, LPARAM lParam);
+    afx_msg void OnSize(UINT nType, int cx, int cy);
+    afx_msg void OnTitleChangeExplorer(LPCTSTR Text);
+    afx_msg LRESULT OnNcHitTest(CPoint point);
+    DECLARE_EVENTSINK_MAP()
+    DECLARE_MESSAGE_MAP()
+
+    CString m_sTitle;
+    CString m_sAddress;
+    BOOL m_bSize;
+    int m_dx;
+    int m_dy;
 };
 
 ////////////////////////////////////////////////////////////////
@@ -52,37 +52,37 @@ protected:
 class CDosModelessHtmlDialog : public CAcUiDialog
 {
 public:
-  CDosModelessHtmlDialog(CWnd* pParent);
-  void SetWebAddress(LPCTSTR lpAddress);
-  void ResizeWindow();
+    CDosModelessHtmlDialog(CWnd* pParent);
+    void SetWebAddress(LPCTSTR lpAddress);
+    void ResizeWindow();
 
-  enum { IDD = IDD_DOSHTMLBOX };
-  CWebBrowser2 m_webBrowser;
+    enum { IDD = IDD_DOSHTMLBOX };
+    CWebBrowser2 m_webBrowser;
 
-  void KillDialog();
-  void SetTitle(LPCTSTR lp) { m_sTitle = lp; };
-  void SetAddress(LPCTSTR lp) { m_sAddress = lp; };
-  void SetInitSize(int dx, int dy) { m_dx = dx; m_dy = dy; m_bSize = TRUE; };
-  void Refresh();
-
-protected:
-  virtual void DoDataExchange(CDataExchange* pDX);
-  virtual void PostNcDestroy();
+    void KillDialog();
+    void SetTitle(LPCTSTR lp) { m_sTitle = lp; };
+    void SetAddress(LPCTSTR lp) { m_sAddress = lp; };
+    void SetInitSize(int dx, int dy) { m_dx = dx; m_dy = dy; m_bSize = TRUE; };
+    void Refresh();
 
 protected:
-  virtual BOOL OnInitDialog();
-  virtual void OnCancel();
-  afx_msg void OnSysCommand(UINT nID, LPARAM lParam);
-  afx_msg void OnSize(UINT nType, int cx, int cy);
-  afx_msg void OnTitleChangeExplorer(LPCTSTR Text);
-  afx_msg LRESULT OnNcHitTest(CPoint point);
-  afx_msg LRESULT OnAcadKeepFocus(WPARAM wParam, LPARAM lParam);
-  DECLARE_EVENTSINK_MAP()
-  DECLARE_MESSAGE_MAP()
+    virtual void DoDataExchange(CDataExchange* pDX);
+    virtual void PostNcDestroy();
 
-  CString m_sTitle;
-  CString m_sAddress;
-  BOOL m_bSize;
-  int m_dx;
-  int m_dy;
+protected:
+    virtual BOOL OnInitDialog();
+    virtual void OnCancel();
+    afx_msg void OnSysCommand(UINT nID, LPARAM lParam);
+    afx_msg void OnSize(UINT nType, int cx, int cy);
+    afx_msg void OnTitleChangeExplorer(LPCTSTR Text);
+    afx_msg LRESULT OnNcHitTest(CPoint point);
+    afx_msg LRESULT OnAcadKeepFocus(WPARAM wParam, LPARAM lParam);
+    DECLARE_EVENTSINK_MAP()
+    DECLARE_MESSAGE_MAP()
+
+    CString m_sTitle;
+    CString m_sAddress;
+    BOOL m_bSize;
+    int m_dx;
+    int m_dy;
 };

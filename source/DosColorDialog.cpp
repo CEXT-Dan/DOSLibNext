@@ -15,9 +15,9 @@
 IMPLEMENT_DYNAMIC(CDosColorDialog, CColorDialog)
 
 CDosColorDialog::CDosColorDialog(COLORREF clrInit, DWORD dwFlags, CWnd* pParentWnd)
-  : CColorDialog(clrInit, dwFlags, pParentWnd)
+    : CColorDialog(clrInit, dwFlags, pParentWnd)
 {
-  m_Title = L"Color";
+    m_Title = L"Color";
 }
 
 BEGIN_MESSAGE_MAP(CDosColorDialog, CColorDialog)
@@ -25,7 +25,7 @@ END_MESSAGE_MAP()
 
 BOOL CDosColorDialog::OnInitDialog()
 {
-  CColorDialog::OnInitDialog();
-  SetWindowText(m_Title);
-  return TRUE;
+    CColorDialog::OnInitDialog();
+    SetWindowText(m_Title);
+    return TRUE;
 }

@@ -13,8 +13,8 @@
 class CDosScreenImage : public CImage
 {
 public:
-  BOOL CaptureRect(const CRect& rect);
-  BOOL CaptureScreen();
-  BOOL CaptureWindow(HWND hWnd);
-  BOOL CaptureWindow(CWnd* pWnd);
+    BOOL CaptureRect(const CRect& rect);
+    BOOL CaptureScreen();
+    BOOL CaptureWindow(HWND hWnd);
+    BOOL CaptureWindow(CWnd* pWnd);
 };

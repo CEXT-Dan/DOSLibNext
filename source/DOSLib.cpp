@@ -30,22 +30,22 @@ AFX_EXTENSION_MODULE DOSLibExtDLL = { NULL, NULL };
 extern "C"
 BOOL WINAPI DllMain(HINSTANCE hInstance, DWORD dwReason, LPVOID lpReserved)
 {
-  // Remove this if you use lpReserved
-  UNREFERENCED_PARAMETER(lpReserved);
+    // Remove this if you use lpReserved
+    UNREFERENCED_PARAMETER(lpReserved);
 
-  if (dwReason == DLL_PROCESS_ATTACH)
-  {
-    _hdllInstance = hInstance;
-    DOSLibDLL.AttachInstance(hInstance);
-    InitAcUiDLL();
-    ::CoInitialize(0);
-  }
-  else if (dwReason == DLL_PROCESS_DETACH)
-  {
-    ::CoUninitialize();
-    DOSLibDLL.DetachInstance();
-  }
+    if (dwReason == DLL_PROCESS_ATTACH)
+    {
+        _hdllInstance = hInstance;
+        DOSLibDLL.AttachInstance(hInstance);
+        InitAcUiDLL();
+        ::CoInitialize(0);
+    }
+    else if (dwReason == DLL_PROCESS_DETACH)
+    {
+        ::CoUninitialize();
+        DOSLibDLL.DetachInstance();
+    }
 
-  return TRUE;
+    return TRUE;
 }
 

@@ -19,62 +19,62 @@ IMPLEMENT_ARX_ENTRYPOINT(CDOSLibApp)
 
 CDOSLibApp& DOSLibApp()
 {
-  AcRxDbxApp* pDbx = acrxGetApp();
-  ASSERT(pDbx != nullptr);
-  CDOSLibApp* pDosLib = (CDOSLibApp*)pDbx;
-  ASSERT(pDosLib != nullptr);
-  return *pDosLib;
+    AcRxDbxApp* pDbx = acrxGetApp();
+    ASSERT(pDbx != nullptr);
+    CDOSLibApp* pDosLib = (CDOSLibApp*)pDbx;
+    ASSERT(pDosLib != nullptr);
+    return *pDosLib;
 }
 
 CDOSLibApp::CDOSLibApp()
-  : AcRxArxApp()
+    : AcRxArxApp()
 {
-  m_strVersion.Format(L"%d.%d.%d", m_nMajorVersion, m_nMinorVersion, m_nServiceRelease);
-  srand((unsigned)time(nullptr));
+    m_strVersion.Format(L"%d.%d.%d", m_nMajorVersion, m_nMinorVersion, m_nServiceRelease);
+    srand((unsigned)time(nullptr));
 }
 
 AcRx::AppRetCode CDOSLibApp::On_kInitAppMsg(void* pkt)
 {
-  AcRx::AppRetCode retCode = AcRxArxApp::On_kInitAppMsg(pkt);
+    AcRx::AppRetCode retCode = AcRxArxApp::On_kInitAppMsg(pkt);
 
-  // Demandloading
-  if (false == IsDemandLoadRegistered())
-    SetDemandLoadOnRequest();
+    // Demandloading
+    if (false == IsDemandLoadRegistered())
+        SetDemandLoadOnRequest();
 
-  // Help file
-  CRegKey reg;
-  long lResult = reg.Open(HKEY_CURRENT_USER, AppRegKey());
-  if (lResult == ERROR_SUCCESS)
-  {
-    CString strValue;
-    ULONG nChars = _MAX_PATH;
-    lResult = reg.QueryStringValue(L"Help", strValue.GetBuffer(nChars), &nChars);
-    strValue.ReleaseBuffer();
-    reg.Close();
-    if (lResult == ERROR_SUCCESS && strValue.GetLength() > 0)
-      m_strHelpPath = strValue;
-  }
-  acutPrintf(L"\n%s %s: ", AppName(), AppVersion());
-  return retCode;
-}
-
-AcRx::AppRetCode CDOSLibApp::On_kUnloadAppMsg(void* pkt)
-{
-  AcRx::AppRetCode retCode = AcRxArxApp::On_kUnloadAppMsg(pkt);
-
-  // Help file
-  if (!m_strHelpPath.IsEmpty())
-  {
+    // Help file
     CRegKey reg;
     long lResult = reg.Open(HKEY_CURRENT_USER, AppRegKey());
     if (lResult == ERROR_SUCCESS)
     {
-      reg.SetStringValue(L"Help", m_strHelpPath);
-      reg.Close();
+        CString strValue;
+        ULONG nChars = _MAX_PATH;
+        lResult = reg.QueryStringValue(L"Help", strValue.GetBuffer(nChars), &nChars);
+        strValue.ReleaseBuffer();
+        reg.Close();
+        if (lResult == ERROR_SUCCESS && strValue.GetLength() > 0)
+            m_strHelpPath = strValue;
     }
-  }
+    acutPrintf(L"\n%s %s: ", AppName(), AppVersion());
+    return retCode;
+}
 
-  return retCode;
+AcRx::AppRetCode CDOSLibApp::On_kUnloadAppMsg(void* pkt)
+{
+    AcRx::AppRetCode retCode = AcRxArxApp::On_kUnloadAppMsg(pkt);
+
+    // Help file
+    if (!m_strHelpPath.IsEmpty())
+    {
+        CRegKey reg;
+        long lResult = reg.Open(HKEY_CURRENT_USER, AppRegKey());
+        if (lResult == ERROR_SUCCESS)
+        {
+            reg.SetStringValue(L"Help", m_strHelpPath);
+            reg.Close();
+        }
+    }
+
+    return retCode;
 }
 
 void CDOSLibApp::RegisterServerComponents()
@@ -83,174 +83,174 @@ void CDOSLibApp::RegisterServerComponents()
 
 const wchar_t* CDOSLibApp::AppName() const
 {
-  return L"DOSLibNext";
+    return L"DOSLibNext";
 }
 
 const wchar_t* CDOSLibApp::AppDescription() const
 {
-  return L"LISP Library for CAD";
+    return L"LISP Library for CAD";
 }
 
 const wchar_t* CDOSLibApp::AppVersion() const
 {
-  return m_strVersion;
+    return m_strVersion;
 }
 
 const wchar_t* CDOSLibApp::AppCopyright() const
 {
-  return L"Copyright (c) 1992-2026 Robert McNeel & Associates.";
+    return L"Copyright (c) 1992-2026 Robert McNeel & Associates.";
 }
 
 int CDOSLibApp::MajorVersion() const
 {
-  return m_nMajorVersion;
+    return m_nMajorVersion;
 }
 
 int CDOSLibApp::MinorVersion() const
 {
-  return m_nMinorVersion;
+    return m_nMinorVersion;
 }
 
 int CDOSLibApp::ServiceRelease() const
 {
-  return m_nServiceRelease;
+    return m_nServiceRelease;
 }
 
 const wchar_t* CDOSLibApp::AppInternet() const
 {
-  return L"https://github.com/dalefugier/DOSLib";
+    return L"https://github.com/dalefugier/DOSLib";
 }
 
 CString CDOSLibApp::AppRegKey()
 {
-  CString str;
-  str.Format(L"SOFTWARE\\DosLibNext\\%s\\%d.%d", AppName(), MajorVersion(), MinorVersion());
-  return str;
+    CString str;
+    str.Format(L"SOFTWARE\\DosLibNext\\%s\\%d.%d", AppName(), MajorVersion(), MinorVersion());
+    return str;
 }
 
 bool CDOSLibApp::IsDemandLoadRegistered() const
 {
-  bool rc = false;
-  AcadAppInfo appInfo;
-  appInfo.setAppName(AppName());
-  appInfo.setAppDesc(AppDescription());
-  if (AcadApp::eOk == appInfo.readFromRegistry())
-  {
-    CString strPath(appInfo.moduleName());
-    if (strPath.CompareNoCase(acedGetAppName()) == 0)
-      rc = true;
-  }
-  return rc;
+    bool rc = false;
+    AcadAppInfo appInfo;
+    appInfo.setAppName(AppName());
+    appInfo.setAppDesc(AppDescription());
+    if (AcadApp::eOk == appInfo.readFromRegistry())
+    {
+        CString strPath(appInfo.moduleName());
+        if (strPath.CompareNoCase(acedGetAppName()) == 0)
+            rc = true;
+    }
+    return rc;
 }
 
 bool CDOSLibApp::IsDemandLoadOnStartup() const
 {
-  bool rc = false;
-  AcadAppInfo appInfo;
-  appInfo.setAppName(AppName());
-  appInfo.setModuleName(acedGetAppName());
-  appInfo.setAppDesc(AppDescription());
-  if (AcadApp::eOk == appInfo.readFromRegistry())
-  {
-    if (AcadApp::kOnAutoCADStartup & appInfo.loadReason())
-      rc = true;
-  }
-  return rc;
+    bool rc = false;
+    AcadAppInfo appInfo;
+    appInfo.setAppName(AppName());
+    appInfo.setModuleName(acedGetAppName());
+    appInfo.setAppDesc(AppDescription());
+    if (AcadApp::eOk == appInfo.readFromRegistry())
+    {
+        if (AcadApp::kOnAutoCADStartup & appInfo.loadReason())
+            rc = true;
+    }
+    return rc;
 }
 
 void CDOSLibApp::SetDemandLoadOnStartup() const
 {
-  AcadAppInfo appInfo;
-  appInfo.setAppName(AppName());
-  appInfo.setModuleName(acedGetAppName());
-  appInfo.setAppDesc(AppDescription());
-  appInfo.setLoadReason(AcadApp::LoadReasons(AcadApp::kOnAutoCADStartup | AcadApp::kOnCommandInvocation | AcadApp::kOnLoadRequest));
-  appInfo.writeToRegistry();
-  appInfo.writeGroupNameToRegistry(L"RMA_DOSLIBNEXT");
-  appInfo.writeCommandNameToRegistry(L"_DOSLIBNEXT", L"DOSLIBNEXT");
-  appInfo.writeCommandNameToRegistry(L"_DOSLIBNEXTHELP", L"DOSLIBNEXTHELP");
+    AcadAppInfo appInfo;
+    appInfo.setAppName(AppName());
+    appInfo.setModuleName(acedGetAppName());
+    appInfo.setAppDesc(AppDescription());
+    appInfo.setLoadReason(AcadApp::LoadReasons(AcadApp::kOnAutoCADStartup | AcadApp::kOnCommandInvocation | AcadApp::kOnLoadRequest));
+    appInfo.writeToRegistry();
+    appInfo.writeGroupNameToRegistry(L"RMA_DOSLIBNEXT");
+    appInfo.writeCommandNameToRegistry(L"_DOSLIBNEXT", L"DOSLIBNEXT");
+    appInfo.writeCommandNameToRegistry(L"_DOSLIBNEXTHELP", L"DOSLIBNEXTHELP");
 }
 
 void CDOSLibApp::SetDemandLoadOnRequest() const
 {
-  AcadAppInfo appInfo;
-  appInfo.setAppName(AppName());
-  appInfo.setModuleName(acedGetAppName());
-  appInfo.setAppDesc(AppDescription());
-  appInfo.setLoadReason(AcadApp::LoadReasons(AcadApp::kOnCommandInvocation | AcadApp::kOnLoadRequest));
-  appInfo.writeToRegistry();
-  appInfo.writeGroupNameToRegistry(L"RMA_DOSLIB");
-  appInfo.writeCommandNameToRegistry(L"_DOSLIB", L"DOSLIB");
-  appInfo.writeCommandNameToRegistry(L"_DOSLIBHELP", L"DOSLIBHELP");
+    AcadAppInfo appInfo;
+    appInfo.setAppName(AppName());
+    appInfo.setModuleName(acedGetAppName());
+    appInfo.setAppDesc(AppDescription());
+    appInfo.setLoadReason(AcadApp::LoadReasons(AcadApp::kOnCommandInvocation | AcadApp::kOnLoadRequest));
+    appInfo.writeToRegistry();
+    appInfo.writeGroupNameToRegistry(L"RMA_DOSLIB");
+    appInfo.writeCommandNameToRegistry(L"_DOSLIB", L"DOSLIB");
+    appInfo.writeCommandNameToRegistry(L"_DOSLIBHELP", L"DOSLIBHELP");
 }
 
 bool CDOSLibApp::GetHelpPath(CString& strHelpPath)
 {
-  if (PathFileExists(m_strHelpPath))
-  {
-    strHelpPath = m_strHelpPath;
-    return true;
-  }
+    if (PathFileExists(m_strHelpPath))
+    {
+        strHelpPath = m_strHelpPath;
+        return true;
+    }
 
-  CString strPath = acedGetAppName();
-  PathRenameExtension(strPath.GetBuffer(_MAX_PATH), L".chm");
-  strPath.ReleaseBuffer();
-  if (PathFileExists(strPath))
-  {
-    strHelpPath = strPath;
-    m_strHelpPath = strHelpPath;
-    return true;
-  }
+    CString strPath = acedGetAppName();
+    PathRenameExtension(strPath.GetBuffer(_MAX_PATH), L".chm");
+    strPath.ReleaseBuffer();
+    if (PathFileExists(strPath))
+    {
+        strHelpPath = strPath;
+        m_strHelpPath = strHelpPath;
+        return true;
+    }
 
-  CString strFile = PathFindFileName(strPath);
-  strPath.Empty();
-  int rc = DOS_FindFile(strFile, strPath.GetBuffer(_MAX_PATH), _MAX_PATH);
+    CString strFile = PathFindFileName(strPath);
+    strPath.Empty();
+    int rc = DOS_FindFile(strFile, strPath.GetBuffer(_MAX_PATH), _MAX_PATH);
 
-  strPath.ReleaseBuffer();
-  if (rc == RSRSLT)
-  {
-    strHelpPath = strPath;
-    m_strHelpPath = strHelpPath;
-    return true;
-  }
+    strPath.ReleaseBuffer();
+    if (rc == RSRSLT)
+    {
+        strHelpPath = strPath;
+        m_strHelpPath = strHelpPath;
+        return true;
+    }
 
-  MessageBox(
-    adsw_acadMainWnd(),
-    L"Unable to locate the DOSLib help file.\nPlease locate the help file.",
-    AppName(),
-    MB_ICONEXCLAMATION | MB_OK
-  );
+    MessageBox(
+        adsw_acadMainWnd(),
+        L"Unable to locate the DOSLib help file.\nPlease locate the help file.",
+        AppName(),
+        MB_ICONEXCLAMATION | MB_OK
+    );
 
-  CFileDialog dlg(
-    TRUE,
-    L"chm",
-    strFile,
-    OFN_ENABLESIZING | OFN_EXPLORER | OFN_FILEMUSTEXIST | OFN_HIDEREADONLY | OFN_PATHMUSTEXIST,
-    L"HTML Help Files|*.chm||"
-  );
+    CFileDialog dlg(
+        TRUE,
+        L"chm",
+        strFile,
+        OFN_ENABLESIZING | OFN_EXPLORER | OFN_FILEMUSTEXIST | OFN_HIDEREADONLY | OFN_PATHMUSTEXIST,
+        L"HTML Help Files|*.chm||"
+    );
 
-  dlg.m_ofn.lpstrTitle = L"Open";
-  dlg.m_ofn.nFilterIndex = 1;
-  if (dlg.DoModal() == IDOK)
-  {
-    strHelpPath = dlg.GetPathName();
-    m_strHelpPath = strHelpPath;
-    return true;
-  }
+    dlg.m_ofn.lpstrTitle = L"Open";
+    dlg.m_ofn.nFilterIndex = 1;
+    if (dlg.DoModal() == IDOK)
+    {
+        strHelpPath = dlg.GetPathName();
+        m_strHelpPath = strHelpPath;
+        return true;
+    }
 
-  return false;
+    return false;
 }
 
 void CDOSLibApp::RMA_DOSLIB_DOSLIB()
 {
-  acutPrintf(L"\n%s Loaded.\n", DOSLibApp().AppName());
+    acutPrintf(L"\n%s Loaded.\n", DOSLibApp().AppName());
 }
 
 void CDOSLibApp::RMA_DOSLIB_DOSLIBHELP()
 {
-  CString strPath;
-  if (DOSLibApp().GetHelpPath(strPath))
-    ::HtmlHelp(adsw_acadMainWnd(), strPath, HH_DISPLAY_TOC, 0);
+    CString strPath;
+    if (DOSLibApp().GetHelpPath(strPath))
+        ::HtmlHelp(adsw_acadMainWnd(), strPath, HH_DISPLAY_TOC, 0);
 }
 
 // Commands
@@ -630,83 +630,83 @@ DOS_ADSSYMBOL_ENTRY_AUTO(CDOSLibApp, dos_isprime, false)
 // dos_about
 int CDOSLibApp::ads_dos_about()
 {
-  CAdsArgs args;
-  CAcModuleResourceOverride myResources;
-  CDosAboutDialog dlg(acedGetAcadFrame());
-  dlg.DoModal();
-  acedRetNil();
-  return RSRSLT;
+    CAdsArgs args;
+    CAcModuleResourceOverride myResources;
+    CDosAboutDialog dlg(acedGetAcadFrame());
+    dlg.DoModal();
+    acedRetNil();
+    return RSRSLT;
 }
 
 /////////////////////////////////////////////////////////////////////////////
 // dos_version
 int CDOSLibApp::ads_dos_version()
 {
-  CAdsRetList result;
-  result.Add(DOSLibApp().MajorVersion());
-  result.Add(DOSLibApp().MinorVersion());
-  result.Add(DOSLibApp().ServiceRelease());
-  acedRetList(result);
-  return RSRSLT;
+    CAdsRetList result;
+    result.Add(DOSLibApp().MajorVersion());
+    result.Add(DOSLibApp().MinorVersion());
+    result.Add(DOSLibApp().ServiceRelease());
+    acedRetList(result);
+    return RSRSLT;
 }
 
 /////////////////////////////////////////////////////////////////////////////
 // dos_demandload
 int CDOSLibApp::ads_dos_demandload()
 {
-  CAdsArgs args;
-  if (args.IsEmpty())
-  {
-    if (DOSLibApp().IsDemandLoadOnStartup())
-      acedRetT();
+    CAdsArgs args;
+    if (args.IsEmpty())
+    {
+        if (DOSLibApp().IsDemandLoadOnStartup())
+            acedRetT();
+        else
+            acedRetNil();
+    }
+    else if (args.IsNil())
+    {
+        DOSLibApp().SetDemandLoadOnRequest();
+        acedRetNil();
+    }
     else
-      acedRetNil();
-  }
-  else if (args.IsNil())
-  {
-    DOSLibApp().SetDemandLoadOnRequest();
-    acedRetNil();
-  }
-  else
-  {
-    DOSLibApp().SetDemandLoadOnStartup();
-    acedRetT();
-  }
-  return RSRSLT;
+    {
+        DOSLibApp().SetDemandLoadOnStartup();
+        acedRetT();
+    }
+    return RSRSLT;
 }
 
 /////////////////////////////////////////////////////////////////////////////
 // dos_help
 int CDOSLibApp::ads_dos_help()
 {
-  CString strPath;
-  if (!DOSLibApp().GetHelpPath(strPath))
-  {
+    CString strPath;
+    if (!DOSLibApp().GetHelpPath(strPath))
+    {
+        acedRetNil();
+        return RSRSLT;
+    }
+
+    CAdsArgs args;
+
+    if (args.IsEmpty())
+    {
+        ::HtmlHelp(adsw_acadMainWnd(), strPath, HH_DISPLAY_TOC, 0);
+    }
+    else
+    {
+        CString strWord;
+        if (args.GetString(strWord))
+        {
+            HH_AKLINK link;
+            memset(&link, 0, sizeof(link));
+            link.cbStruct = sizeof(link);
+            link.fReserved = FALSE;
+            link.pszKeywords = strWord;
+            link.fIndexOnFail = TRUE;
+            ::HtmlHelp(adsw_acadMainWnd(), strPath, HH_DISPLAY_INDEX, (DWORD_PTR)(LPCTSTR)strWord);
+            ::HtmlHelp(adsw_acadMainWnd(), strPath, HH_KEYWORD_LOOKUP, (DWORD_PTR)&link);
+        }
+    }
     acedRetNil();
     return RSRSLT;
-  }
-
-  CAdsArgs args;
-
-  if (args.IsEmpty())
-  {
-    ::HtmlHelp(adsw_acadMainWnd(), strPath, HH_DISPLAY_TOC, 0);
-  }
-  else
-  {
-    CString strWord;
-    if (args.GetString(strWord))
-    {
-      HH_AKLINK link;
-      memset(&link, 0, sizeof(link));
-      link.cbStruct = sizeof(link);
-      link.fReserved = FALSE;
-      link.pszKeywords = strWord;
-      link.fIndexOnFail = TRUE;
-      ::HtmlHelp(adsw_acadMainWnd(), strPath, HH_DISPLAY_INDEX, (DWORD_PTR)(LPCTSTR)strWord);
-      ::HtmlHelp(adsw_acadMainWnd(), strPath, HH_KEYWORD_LOOKUP, (DWORD_PTR)&link);
-    }
-  }
-  acedRetNil();
-  return RSRSLT;
 }
