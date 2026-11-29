@@ -339,7 +339,7 @@ int CDOSLibApp::ads_dos_hdserialno()
         return RSERR;
 
     CString strPhysicalDrive;
-    strPhysicalDrive.Format(L"\\\\.\\%s", strDrive);
+    strPhysicalDrive.Format(L"\\\\.\\%s", (const wchar_t*)strDrive);
 
     HANDLE hPhysicalDriveIOCTL = CreateFile(strPhysicalDrive, GENERIC_READ | GENERIC_WRITE, FILE_SHARE_READ | FILE_SHARE_WRITE, 0, OPEN_EXISTING, 0, 0);
     if (hPhysicalDriveIOCTL != INVALID_HANDLE_VALUE)

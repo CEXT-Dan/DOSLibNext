@@ -258,20 +258,26 @@ ACED_ARXCOMMAND_ENTRY_AUTO(CDOSLibApp, RMA_DOSLIB, _DOSLIB, DOSLIB, ACRX_CMD_SES
 ACED_ARXCOMMAND_ENTRY_AUTO(CDOSLibApp, RMA_DOSLIB, _DOSLIBHELP, DOSLIBHELP, ACRX_CMD_SESSION | ACRX_CMD_TRANSPARENT, NULL)
 
 // 10-Feb-2016 - This fixes the warning C4838 when using ACED_ADSSYMBOL_ENTRY_AUTO in ARX21
-#if defined(_BRXTARGET)
-#define DOS_ADSSYMBOL_ENTRY_AUTO(T_CLASS,T_NAME,T_REGISTERFUNCTION) \
-    __declspec(selectany) _AdsRegisteredSymbol __adsRegisteredSymbol_##T_NAME(T_CLASS::ads_ ##T_NAME,ACRX_T(#T_NAME),T_REGISTERFUNCTION); \
-    const bool __adsRegisteredFunction_##T_CLASS##T_NAME = __adsRegisteredSymbol_##T_NAME.registerFunction();
-#elif defined(_ZRXTARGET)
-#define DOS_ADSSYMBOL_ENTRY_AUTO(classname, name, regFunc) \
-    __declspec(selectany) _ZDSSYMBOL_ENTRY __ZdsSymbolMap_##name = { _RXST(#name), classname::ads_ ##name, regFunc, -1 } ; \
-    extern "C" __declspec(allocate("ZDSSYMBOL$__m")) __declspec(selectany) _ZDSSYMBOL_ENTRY* const __pZdsSymbolMap_##name = &__ZdsSymbolMap_##name ; \
-    ZCED_ZDSSYMBOL_ENTRY_PRAGMA(name)
-#else
+#if defined(_ARXTARGET)
 #define DOS_ADSSYMBOL_ENTRY_AUTO(classname, name, regFunc) \
     __declspec(selectany) _ADSSYMBOL_ENTRY __AdsSymbolMap_##name = { _RXST(#name), classname::ads_ ##name, regFunc, (UINT)-1 } ; \
     extern "C" __declspec(allocate("ADSSYMBOL$__m")) __declspec(selectany) _ADSSYMBOL_ENTRY* const __pAdsSymbolMap_##name = &__AdsSymbolMap_##name ; \
     ACED_ADSSYMBOL_ENTRY_PRAGMA(name)
+#elif defined(_BRXTARGET)
+#define DOS_ADSSYMBOL_ENTRY_AUTO(T_CLASS,T_NAME,T_REGISTERFUNCTION) \
+    __declspec(selectany) _AdsRegisteredSymbol __adsRegisteredSymbol_##T_NAME(T_CLASS::ads_ ##T_NAME,ACRX_T(#T_NAME),T_REGISTERFUNCTION); \
+    const bool __adsRegisteredFunction_##T_CLASS##T_NAME = __adsRegisteredSymbol_##T_NAME.registerFunction();
+#elif defined(_GRXTARGET)
+#define DOS_ADSSYMBOL_ENTRY_AUTO(classname, name, regFunc)                                                          \
+  __declspec(selectany) _GDSSYMBOL_ENTRY __GdsSymbolMap_##name = {_RXST(#name), classname::ads_##name, regFunc, (UINT)-1}; \
+  extern "C" __declspec(allocate("GDSSYMBOL$__m")) __declspec(selectany) _GDSSYMBOL_ENTRY* __pGdsSymbolMap_##name =  \
+    &__GdsSymbolMap_##name;                                                                                          \
+  GCED_GDSSYMBOL_ENTRY_PRAGMA(name)
+#elif defined(_ZRXTARGET)
+#define DOS_ADSSYMBOL_ENTRY_AUTO(classname, name, regFunc) \
+    __declspec(selectany) _ZDSSYMBOL_ENTRY __ZdsSymbolMap_##name = { _RXST(#name), classname::ads_ ##name, regFunc, (UINT)-1 } ; \
+    extern "C" __declspec(allocate("ZDSSYMBOL$__m")) __declspec(selectany) _ZDSSYMBOL_ENTRY* const __pZdsSymbolMap_##name = &__ZdsSymbolMap_##name ; \
+    ZCED_ZDSSYMBOL_ENTRY_PRAGMA(name)
 #endif
 
 // Drive functions

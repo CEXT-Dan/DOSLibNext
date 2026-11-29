@@ -55,7 +55,7 @@ int CDOSLibApp::ads_dos_command()
     }
 
     CString str;
-    str.Format(L"CMD.EXE /C %s", strCommand);
+    str.Format(L"CMD.EXE /C %s", (const wchar_t*)strCommand);
 
     if (WinExec(CStringA(str), uCmdShow) > 31)
         acedRetStr(str);

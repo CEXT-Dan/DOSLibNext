@@ -1481,7 +1481,7 @@ int CDOSLibApp::ads_dos_writetextfile()
         CString tmp = strings[i];
         tmp.Remove('\r'); // Remove carridge-returns
         tmp.Remove('\n'); // Remove line-feeds
-        str.Format(L"%s\n", tmp);
+        str.Format(L"%s\n", (const wchar_t*)tmp);
         rc = f.WriteString(str);
         if (rc)
             count++;

@@ -86,20 +86,6 @@
 #pragma comment( lib , "acModelDocObj.lib" )
 #endif
 
-#if defined(_BRXTARGET)
-#include "AcGi.h"
-#pragma comment( lib , "Ice.lib" )
-#endif
-
-#if defined(_BRXTARGET) && (_BRXTARGET == 240)
-#pragma comment( lib , "BrxATIL24.lib" )
-#elif defined(_BRXTARGET) && (_BRXTARGET == 250)
-#pragma comment( lib , "BrxATIL25.lib" )
-#elif defined(_BRXTARGET) && (_BRXTARGET == 260)
-#pragma comment( lib , "BrxATIL26.lib" )
-#elif defined(_BRXTARGET) && (_BRXTARGET == 270)
-#pragma comment( lib , "BrxATIL27.lib" )
-#endif
 
 #if defined(_GRXTARGET)
 #pragma comment( lib , "gcad.lib" )
@@ -107,16 +93,6 @@
 #pragma comment( lib , "gcbr.lib" )
 #pragma comment( lib , "gccore.lib" )
 #pragma comment( lib , "gcdb.lib" )
-#pragma comment( lib , "GcDbConstraints.lib" )
-#pragma comment( lib , "GcDbPointCloudObj.lib" )
-#pragma comment( lib , "gcdyn.lib" )
-#pragma comment( lib , "GcGeolocationObj.lib" )
-#pragma comment( lib , "gcgs.lib" )
-#pragma comment( lib , "GcHlrApi.lib" )
-#pragma comment( lib , "GcImaging.lib" )
-#pragma comment( lib , "GcModelDocObj.lib" )
-#pragma comment( lib , "gplot.lib" )
-#pragma comment( lib , "gcax.lib" )
 #endif
 
 #if defined(_ZRXTARGET)
@@ -128,16 +104,10 @@
 #pragma comment( lib , "ZwGeometry.lib" )
 #pragma comment( lib , "ZwGs.lib" )
 #pragma comment( lib , "ZwPAL.lib" )
-
-#if defined(_ZRXTARGET) && (_ZRXTARGET > 240)
-#pragma comment( lib , "ZwPointCloudCore.lib" )
-#endif
-
 #pragma comment( lib , "ZwRx.lib" )
 #pragma comment( lib , "ZwTc.lib" )
 #pragma comment( lib , "ZwUI.lib" )
 #pragma comment( lib , "ZwZrx.lib" )
-#pragma comment( lib , "ZwImaging.lib")
 #endif
 
 #include "ArxVer.h"           // Defines ARX and BRX versions

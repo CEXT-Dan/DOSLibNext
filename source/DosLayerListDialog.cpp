@@ -366,7 +366,7 @@ bool CDosLayerListDialog::GetLayerName(const AcDbObjectId& id, CString& strName)
     layerTableRecord->getName(name);
     layerTableRecord->close();
 
-    strName = name;
+    strName = (const wchar_t*)name;
     return (strName.IsEmpty()) ? false : true;
 }
 

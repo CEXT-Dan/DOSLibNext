@@ -157,7 +157,7 @@ void CDosDwgPreviewDialog::OnSelchangeList()
     if (m_StrArray.GetCount() > 0)
         m_DwgPreview.m_strFilename = cFile;
     else
-        m_DwgPreview.m_strFilename.Format(L"%s\\%s", m_Prompt, cFile);
+        m_DwgPreview.m_strFilename.Format(L"%s\\%s", (const wchar_t*)m_Prompt, (const wchar_t*)cFile);
 
     m_DwgPreview.m_nColor = m_Color;
     m_DwgPreview.Invalidate();

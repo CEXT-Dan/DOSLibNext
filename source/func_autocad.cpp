@@ -13,7 +13,7 @@
 #include "DOSLibApp.h"
 #include "DosLayerListDialog.h"
 #include "DosStringArray.h"
-#if defined(_ARXTARGET)
+#if !defined(_BRXTARGET) 
 #include "acdbimageutils.h"
 #endif
 

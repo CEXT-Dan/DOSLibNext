@@ -1149,7 +1149,7 @@ int CDOSLibApp::ads_dos_strformat()
         {
             CString s;
             args.GetString(s);
-            strTemp.Format(strFormat, s);
+            strTemp.Format(strFormat, (const wchar_t*) s);
         }
         else if (args.IsDouble())
         {
@@ -1627,7 +1627,7 @@ int CDOSLibApp::ads_dos_strregexp()
         if (re.m_error != REPARSE_ERROR_OK)
         {
             CString strError;
-            strError.Format(L"DOSLib error: %s\n", re.GetErrorName(re.m_error));
+            strError.Format(L"DOSLib error: %s\n", (const wchar_t*)re.GetErrorName(re.m_error));
             acutPrintf(strError);
             acedRetNil();
             return RSRSLT;

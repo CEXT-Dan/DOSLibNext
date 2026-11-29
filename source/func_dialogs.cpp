@@ -1559,7 +1559,7 @@ int CDOSLibApp::ads_dos_msgboxchk()
     }
 
     CString str;
-    str.Format(L"doslib_%s", strRegVal);
+    str.Format(L"doslib_%s", (const wchar_t*)strRegVal);
     int nReturn = MessageBoxCheck(adsw_acadMainWnd(), strText, strTitle, uIcon | uButton | MB_APPLMODAL, nDefault, str);
 
     switch (nReturn)
@@ -1608,7 +1608,7 @@ int CDOSLibApp::ads_dos_msgboxchk()
   Returns:
     true or false
 */
-#if defined(ZRX20) || defined(ZRX21) || defined(ZRX25)
+#if defined(_ZRXTARGET)
 #define acedLinetypeDialog zcedLinetypeDialog
 #endif
 bool __cdecl acedLinetypeDialog(
