@@ -78,10 +78,16 @@ Tests/
 A Python CLI that drives CAD and reports results. Local CAD paths live in
 `AI/Tools/cad_targets.json` (AutoCAD, BricsCAD, GstarCAD, ZwCAD executables).
 
+> **The DOSLib ARX is autoloaded by CAD via the startup suite — the runner does
+> not load it.** The ARX is named `DosLibNext_<PLATFORM><version>.<ext>`
+> (e.g. `DosLibNext_ARX26.0.arx`), so it is already present in the running CAD
+> when the test script starts. No `arxload` is needed in the script.
+
 Responsibilities:
-1. **Generate a `.scr` on the fly** right before launch, injecting the path to
-   the compiled binary (`*.arx`/`*.brx`/`*.grx`/`*.zrx`) to load, which suites to
-   run (`--suite` filter, default all automated), and a trailing `QUIT`.
+1. **Generate a `.scr` on the fly** right before launch: load `harness.lsp`, run
+   the target suite(s) (`--suite` filter, default all automated), and end with a
+   trailing `QUIT`. The DOSLib ARX is autoloaded via the startup suite, so the
+   script does not load it.
 2. **Launch CAD**, opening a `Tests/Media/` DWT/DWG. Example (AutoCAD 2027):
    ```
    "C:\Program Files\Autodesk\AutoCAD 2027\acad.exe" "\Tests\Media\06457.dwg" /b "<generated>.scr"
@@ -97,7 +103,7 @@ Responsibilities:
 
 CLI examples:
 ```
-python AI/Tools/run_tests.py --platform ARX --binary "x64/Release/DOSLib27x64.arx"
+python AI/Tools/run_tests.py --platform ARX
 python AI/Tools/run_tests.py --platform BRX --suite path
 ```
 

@@ -2835,8 +2835,6 @@ int CDOSLibApp::ads_dos_apiname()
     return RSRSLT;
 }
 
-
-
 ////////////////////////////////////////////////////////////////
 // dos_slblist
 
