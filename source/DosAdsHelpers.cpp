@@ -132,8 +132,19 @@ bool CAdsArgs::IsDouble()
 bool CAdsArgs::IsString()
 {
     bool rc = false;
-    if (m_rb && m_rb->restype == RTSTR)
-        rc = true;
+    if (m_rb)
+    {
+        if (m_rb->restype == RTSTR)
+        {
+            rc = true;
+        }
+        else
+        {
+            AcDb::DwgDataType resType = acdbGroupCodeToType(m_rb->restype);
+            if (resType == AcDb::kDwgText)
+                rc = true;
+        }
+    }
     return rc;
 }
 
@@ -226,33 +237,19 @@ bool CAdsArgs::GetPoint(ads_point& pt)
     memset(&pt, 0, sizeof(ads_point));
     if (m_rb)
     {
-        if (m_rb->restype == RTPOINT)
+        if (m_rb->restype == RTPOINT || m_rb->restype == RT3DPOINT)
         {
-            pt[0] = m_rb->resval.rpoint[0];
-            pt[1] = m_rb->resval.rpoint[1];
-            pt[2] = 0.0;
+            memcpy_s(pt, sizeof(ads_point), m_rb->resval.rpoint, sizeof(ads_point));
             rc = true;
         }
-        else if (m_rb->restype == RT3DPOINT)
+        else
         {
-            pt[0] = m_rb->resval.rpoint[0];
-            pt[1] = m_rb->resval.rpoint[1];
-            pt[2] = m_rb->resval.rpoint[2];
-            rc = true;
-        }
-        else if (m_rb->restype >= 10 && m_rb->restype <= 19)
-        {
-            pt[0] = m_rb->restype;
-            pt[1] = m_rb->resval.rpoint[0];
-            pt[2] = m_rb->resval.rpoint[1];
-            rc = true;
-        }
-        else if (m_rb->restype >= 210 && m_rb->restype <= 239)
-        {
-            pt[0] = m_rb->restype;
-            pt[1] = m_rb->resval.rpoint[0];
-            pt[2] = m_rb->resval.rpoint[1];
-            rc = true;
+            AcDb::DwgDataType resType = acdbGroupCodeToType(m_rb->restype);
+            if (resType == AcDb::kDwg3Real)
+            {
+                memcpy_s(pt, sizeof(ads_point), m_rb->resval.rpoint, sizeof(ads_point));
+                rc = true;
+            }
         }
     }
     return rc;
@@ -517,6 +514,7 @@ bool CAdsArgs::GetString(CString& s, bool bAllowNil)
     bool rc = false;
     if (m_rb)
     {
+        AcDb::DwgDataType resType = acdbGroupCodeToType(m_rb->restype);
         if (m_rb->restype == RTSTR)
         {
             s = m_rb->resval.rstring;
@@ -535,6 +533,11 @@ bool CAdsArgs::GetString(CString& s, bool bAllowNil)
         else if (m_rb->restype == RTREAL)
         {
             s.Format(L"%g", m_rb->resval.rreal);
+            rc = true;
+        }
+        else if (AcDb::DwgDataType resType = acdbGroupCodeToType(m_rb->restype); resType == AcDb::DwgDataType::kDwgText)
+        {
+            s = m_rb->resval.rstring;
             rc = true;
         }
         else if (bAllowNil && m_rb->restype == RTNIL)
