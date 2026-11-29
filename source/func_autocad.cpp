@@ -13,7 +13,9 @@
 #include "DOSLibApp.h"
 #include "DosLayerListDialog.h"
 #include "DosStringArray.h"
+#if defined(_ARXTARGET)
 #include "acdbimageutils.h"
+#endif
 
 extern int acdbSetDbmod(class AcDbDatabase* pDb, int newVal);
 
