@@ -1416,8 +1416,7 @@ int CDOSLibApp::ads_dos_msgboxex()
     dlg.SetRtf(FALSE);
     dlg.SetMsg(strText);
 
-    int i;
-    for (i = 0; i < strarray.GetCount(); i++)
+    for (int i = 0; i < strarray.GetCount(); i++)
     {
         BOOL bIsDefault = (i == 0) ? TRUE : FALSE;
         BOOL bIsEscape = (i == strarray.GetCount() - 1) ? TRUE : FALSE;

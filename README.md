@@ -8,6 +8,13 @@
 > **Project Heritage & Credits**  
 > DOSLibNext is forked from the original [DOSLib](https://github.com/dalefugier/DOSLib) created by Dale Fugier and Robert McNeel & Associates, who maintained the project for 34 years (1992–2026). The goal of this repository is to maintain backward compatibility with existing `dos_*` functions for newer CAD releases while introducing new utilities and enhancements.
 
+## Supported Platforms
+
+- AutoCAD 2027
+- BricsCAD 2027
+- GstarCAD 2027
+- ZwCAD 2027
+
 ## Prerequisites
 
 The following tools are required to build DOSLibNext:
