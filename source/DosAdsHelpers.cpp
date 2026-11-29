@@ -514,7 +514,6 @@ bool CAdsArgs::GetString(CString& s, bool bAllowNil)
     bool rc = false;
     if (m_rb)
     {
-        AcDb::DwgDataType resType = acdbGroupCodeToType(m_rb->restype);
         if (m_rb->restype == RTSTR)
         {
             s = m_rb->resval.rstring;

@@ -428,3 +428,4 @@ FodyWeavers.xsd
 *.msm
 *.msp
 /source/ARX27.0
+/*.zip
