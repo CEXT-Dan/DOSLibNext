@@ -284,6 +284,7 @@ public:
     static int ads_dos_proxyclean();
     static int ads_dos_plinewinding();
     static int ads_dos_acadname();
+    static int ads_dos_apiname();
     static int ads_dos_slblist();
 
     // DOSLib functions

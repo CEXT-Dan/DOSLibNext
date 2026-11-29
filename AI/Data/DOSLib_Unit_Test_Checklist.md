@@ -1,6 +1,6 @@
 # DOSLib Unit Test Checklist
 
-All `ads_dos_*` functions declared in `source/DOSLibApp.h` that need unit tests. **324 total.**
+All `ads_dos_*` functions declared in `source/DOSLibApp.h` that need unit tests. **325 total.**
 
 > Tick the checkbox as you add a unit test for each function.
 
@@ -121,6 +121,8 @@ All `ads_dos_*` functions declared in `source/DOSLibApp.h` that need unit tests.
 - [ ] setini
 
 ## DEPRECATED REGISTRY FUNCTIONS
+
+> _Deferred for now — not yet decided if these are in scope._
 
 - [ ] regdel
 - [ ] regget
@@ -243,6 +245,7 @@ All `ads_dos_*` functions declared in `source/DOSLibApp.h` that need unit tests.
 - [ ] proxyclean
 - [ ] plinewinding
 - [ ] acadname
+- [ ] apiname
 - [ ] slblist
 
 ## DOSLib functions

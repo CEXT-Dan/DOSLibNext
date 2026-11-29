@@ -508,6 +508,7 @@ DOS_ADSSYMBOL_ENTRY_AUTO(CDOSLibApp, dos_proxycount, false);
 DOS_ADSSYMBOL_ENTRY_AUTO(CDOSLibApp, dos_proxyclean, false);
 DOS_ADSSYMBOL_ENTRY_AUTO(CDOSLibApp, dos_plinewinding, false);
 DOS_ADSSYMBOL_ENTRY_AUTO(CDOSLibApp, dos_acadname, false);
+DOS_ADSSYMBOL_ENTRY_AUTO(CDOSLibApp, dos_apiname, false);
 DOS_ADSSYMBOL_ENTRY_AUTO(CDOSLibApp, dos_slblist, false);
 
 // DOSLib functions

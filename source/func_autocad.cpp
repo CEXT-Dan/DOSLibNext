@@ -2816,6 +2816,27 @@ int CDOSLibApp::ads_dos_acadname()
     return RSRSLT;
 }
 
+int CDOSLibApp::ads_dos_apiname()
+{
+    CString str;
+#if defined(_ARXTARGET)
+    str = L"ARX";
+#elif defined(_BRXTARGET)
+    str = L"BRX";
+#elif defined(_GRXTARGET)
+    str = L"GRX";
+#elif defined(_ZRXTARGET)
+    str = L"ZRX";
+#endif
+    if (str.IsEmpty())
+        acedRetNil();
+    else
+        acedRetStr(str);
+    return RSRSLT;
+}
+
+
+
 ////////////////////////////////////////////////////////////////
 // dos_slblist
 
