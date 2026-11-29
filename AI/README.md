@@ -45,19 +45,61 @@ Tests are categorized by how they are verified:
 - **Manual** — UI/dialog functions where a person must view the dialog and confirm
   the result (the `Dialog functions` group, e.g. `msgbox`, `getstring`, `checklist`).
 
-### Test runner (to build in `AI/Tools/`)
+### Directory layout (`Tests/`)
 
-A **Python script** that launches a CAD application and runs a test script in
-batch mode. Example (AutoCAD 2027):
+Split into a shared harness, domain-grouped suites, and entry scripts — rather
+than one monolithic `.lsp` (a single LISP error would otherwise abort the rest):
 
 ```
-"C:\Program Files\Autodesk\AutoCAD 2027\acad.exe" "\Tests\Media\06457.dwg" /b "\Tests\unittest.scr"
+Tests/
+├── harness.lsp             # assertions, logging, error trapping (vl-catch-all-apply)
+├── run_automated.lsp       # master loader for all automated suites
+├── run_manual.lsp          # interactive loader for UI/dialog tests
+├── Suites/
+│   ├── test_string.lsp     # strfind, strcase, strtokens, ...
+│   ├── test_math.lsp       # clamp, lerp, gcd, ...
+│   ├── test_path.lsp       # splitpath, makepath, fullpath, ...
+│   ├── test_file_dir.lsp   # copy, mkdir, dir, ... (uses a temp sandbox)
+│   └── test_dialogs.lsp    # manual UI tests (only loaded by run_manual.lsp)
+├── Media/
+│   └── 06457.dwg
+└── Logs/                   # gitignored output directory
 ```
 
-- Opens a DWT/DWG from `Tests/Media/`.
-- `/b` runs the `.scr` (AutoLISP) script and then exits.
-- Test scripts and their media live under `Tests/`.
-- **Logs** are written by the LISP functions to `Tests/Logs/`.
+- **Domain suites** mirror the checklist groups, so the runner can run a single
+  suite (e.g. `string`) while working on that area's C++ code.
+- **Isolation**: `harness.lsp` wraps every test case in `(vl-catch-all-apply ...)`
+  so a LISP-level exception (e.g. `acedFail`) logs a FAIL and the suite continues.
+  Note: this only catches LISP errors — a native crash (access violation) kills
+  the process and is caught by the runner instead (below).
+
+### Test runner (`AI/Tools/run_tests.py`)
+
+A Python CLI that drives CAD and reports results. Local CAD paths live in
+`AI/Tools/cad_targets.json` (AutoCAD, BricsCAD, GstarCAD, ZwCAD executables).
+
+Responsibilities:
+1. **Generate a `.scr` on the fly** right before launch, injecting the path to
+   the compiled binary (`*.arx`/`*.brx`/`*.grx`/`*.zrx`) to load, which suites to
+   run (`--suite` filter, default all automated), and a trailing `QUIT`.
+2. **Launch CAD**, opening a `Tests/Media/` DWT/DWG. Example (AutoCAD 2027):
+   ```
+   "C:\Program Files\Autodesk\AutoCAD 2027\acad.exe" "\Tests\Media\06457.dwg" /b "<generated>.scr"
+   ```
+   Manual (`run_manual.lsp`) runs launch **without** `/b` so a person can
+   interact with the dialogs.
+3. **Timeout & crash detection**: use `subprocess.Popen` with a timeout and
+   `proc.kill()` on expiry — `subprocess.run(timeout=...)` does **not** kill the
+   child on Windows, so a hung `acad.exe` would otherwise leak. A non-zero exit
+   or timeout marks the run as crashed.
+4. **Report**: parse the new log in `Tests/Logs/`, print a colorized pass/fail
+   summary to the console, and exit `0` (all passed) / `1` (any failed/crashed).
+
+CLI examples:
+```
+python AI/Tools/run_tests.py --platform ARX --binary "x64/Release/DOSLib27x64.arx"
+python AI/Tools/run_tests.py --platform BRX --suite path
+```
 
 ### Log file naming
 
@@ -73,14 +115,38 @@ test_<PLATFORM>_<YYYY_MM_DD_HH_mm_ss>.log
 - Timestamp is local time, e.g. `test_ARX_2026_11_27_17_04_49.log`.
 - The platform code is available at runtime via `(dos_apiname)`, which returns `ARX`/`BRX`/`GRX`/`ZRX` based on the build target (`_ARXTARGET`/`_BRXTARGET`/`_GRXTARGET`/`_ZRXTARGET`). The LISP can therefore build the log filename itself.
 
+### Log / result format
+
+Structured, line-oriented (TAP-like) — human-readable and easy for
+`run_tests.py` to parse. One result line per test case, `|`-delimited:
+`RESULT | function | case | detail`
+
+```
+# DOSLIB TEST RUN
+PLATFORM: ARX
+CAD_VERSION: 27.0
+TIMESTAMP: 2026-11-29 14:49:10
+----------------------------------------
+PASS | strfind | basic substring match
+PASS | strfind | case-insensitive flag
+FAIL | splitpath | UNC network path | expected=(...) | actual=(...)
+ERROR | copy | read-only destination | LISP exception: ADS request error
+----------------------------------------
+SUMMARY: total=4 passed=2 failed=1 error=1
+```
+
+- `PASS` — matched expectation. `FAIL` — wrong result (include expected/actual).
+  `ERROR` — a LISP exception was raised (include the message).
+- The `SUMMARY:` line is what the runner greps for the final tally.
+
 ### Deferred
 
 - The 4 deprecated registry functions (`regdel`, `regget`, `regkey`, `regset`)
   are **deferred** for now — not yet decided if they're useful.
 
-## Still to discuss
+## Next steps
 
-- How to organize/structure tests in `Tests/` (file layout, naming).
-- What the Python test-runner in `AI/Tools/` should be called, and how it
-  reports results (pass/fail, log format).
-- How to capture/verify results from the CAD script run.
+- Scaffold `Tests/` (`harness.lsp`, `run_automated.lsp`, `run_manual.lsp`,
+  `Suites/`) and `AI/Tools/` (`run_tests.py`, `cad_targets.json`).
+- Write the first suite (`Suites/test_string.lsp`) as the reference pattern.
+- Implement `harness.lsp` to emit the log/result format above.
