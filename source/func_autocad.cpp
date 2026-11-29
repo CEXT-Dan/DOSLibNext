@@ -2376,7 +2376,7 @@ int CDOSLibApp::ads_dos_olelist()
         case 1: // model space
             GetOleLinks(ACDB_MODEL_SPACE, links);
             break;
-        case 2: // paoer space
+        case 2: // paper space
             GetOleLinks(ACDB_PAPER_SPACE, links);
             break;
         default:
