@@ -16,6 +16,7 @@
 #if !defined(_BRXTARGET) 
 #include "acdbimageutils.h"
 #endif
+#include "rxvar.h"
 
 extern int acdbSetDbmod(class AcDbDatabase* pDb, int newVal);
 
@@ -2919,4 +2920,62 @@ int CDOSLibApp::ads_dos_slblist()
         acedRetList(result);
 
     return RSRSLT;
+}
+
+int CDOSLibApp::ads_dos_sysvars()
+{
+#if defined(_GRXTARGET250) || defined(_ZRXTARGET270)
+    acedRetNil();
+    return RSRSLT;
+#else
+    AcResBufPtr phead{ acutNewRb(RTLB) };
+    resbuf* tail = phead.get();
+
+    for (std::unique_ptr<AcEdSysVarIterator> vars(new AcEdSysVarIterator()); !vars->done(); vars->step())
+    {
+        const AcRxVariable* var = vars->getSysVar();
+        if (var == nullptr)
+            continue;
+
+        resbuf buf{};
+        if (acedGetVar(var->name(), &buf) != RTNORM)
+            continue;
+
+        // 1. Start inner dotted pair: (
+        resbuf* pairStart = acutNewRb(RTLB);
+
+        // 2. Car: "VARNAME"
+        resbuf* nameNode = acutNewRb(RTSTR);
+        if (nameNode != nullptr)
+            nameNode->resval.rstring = wcsdup(var->name());
+
+        resbuf* valNode = acutNewRb(buf.restype);
+        if (valNode != nullptr)
+            valNode->resval = buf.resval;
+
+        // 4. End inner dotted pair: )
+        resbuf* pairEnd = acutNewRb(RTDOTE);
+
+        if (pairStart && nameNode && valNode && pairEnd)
+        {
+            pairStart->rbnext = nameNode;
+            nameNode->rbnext = valNode;
+            valNode->rbnext = pairEnd;
+            tail->rbnext = pairStart;
+            tail = pairEnd;
+        }
+        else
+        {
+            acutRelRb(pairStart);
+            acutRelRb(nameNode);
+            acutRelRb(valNode);
+            acutRelRb(pairEnd);
+            if (buf.restype == RTSTR && buf.resval.rstring != nullptr)
+                acutDelString(buf.resval.rstring);
+        }
+    }
+    tail->rbnext = acutNewRb(RTLE);
+    acedRetList(phead.get());
+    return RSRSLT;
+#endif
 }

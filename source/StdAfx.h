@@ -77,8 +77,6 @@
 //#define _ARX_CUSTOM_DRAG_N_DROP_	//- Support for the ObjectARX Drag'n Drop API
 //#define _INC_LEAGACY_HEADERS_		//- Include legacy headers in this project
 
-#include "arxHeaders.h"
-
 #if defined(_ARXTARGET)
 #pragma comment( lib , "AcPal.lib" )
 #pragma comment( lib , "acgeoment.lib" )
@@ -191,5 +189,10 @@
 #pragma comment( lib, "iphlpapi.lib" )
 #pragma comment( lib, "Version.lib" )
 #pragma comment( lib, "UxTheme.lib" )
+
+
+//-------------------------------------------------------------------------------------
+//AcResBufPtr
+using AcResBufPtr = std::unique_ptr < resbuf, decltype([](resbuf* p) noexcept { acutRelRb(p); }) > ;
 
 #pragma pack (pop)

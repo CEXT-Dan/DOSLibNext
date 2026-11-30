@@ -286,6 +286,7 @@ public:
     static int ads_dos_acadname();
     static int ads_dos_apiname();
     static int ads_dos_slblist();
+    static int ads_dos_sysvars();
 
     // DOSLib functions
     static int ads_dos_about();
