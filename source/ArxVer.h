@@ -10,22 +10,3 @@
 //
 
 #pragma once
-
-#if defined(ARX26)
-#define _ARX_VER 26
-#else
-#define _ARX_VER 0
-#endif
-
-
-#if defined(BRX26)
-#define _BRX_VER 26
-#else
-#define _BRX_VER 0
-#endif
-
-#if defined(ZRX25)
-#define _ZRX_VER 25
-#else
-#define _ZRX_VER 0
-#endif

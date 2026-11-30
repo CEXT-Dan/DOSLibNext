@@ -164,10 +164,6 @@
 #include <arxHeaders.h>
 #include <dbxHeaders.h>
 
-#if _ARX_VER > 20 || _ZRX_VER > 20
-#include <acdbimageutils.h>
-#endif
-
 #include "DosMath.h"
 #include "DosString.h"
 #include "DosPathString.h"

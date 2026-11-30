@@ -1296,12 +1296,16 @@ CAdsWorkingFolder::~CAdsWorkingFolder()
 
 const wchar_t* DOS_PlatformName()
 {
-#if defined(_BRX)
+#if defined(_ARXTARGET)
+    return L"AutoCAD";
+#elif defined(_BRXTARGET)
     return L"BricsCAD";
-#elif defined(_ZRX)
+#elif defined(_GRXTARGET)
+    return L"GStarCAD";
+#elif defined(_ZRXTARGET)
     return L"ZWCAD";
 #else
-    return L"AutoCAD";
+    return L"CAD";
 #endif
 }
 
